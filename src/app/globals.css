@@ -1,26 +1,84 @@
 @import "tailwindcss";
 
+@theme {
+  --color-background: #0F1319;
+  --color-surface: #1B2129;
+  --color-primary: #5B8CFF;
+  --color-accent: #8B5CF6;
+  --color-success: #10B981;
+  --color-text-primary: #F8FAFC;
+  --color-muted: #A0AEC0;
+  
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #0F1319;
+  --foreground: #F8FAFC;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
 }
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0B0F14;
+}
+::-webkit-scrollbar-thumb {
+  background: #1E2530;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2D3748;
+}
+
+/* Glowing Effects */
+.glow-primary {
+  box-shadow: 0 0 30px rgba(91, 140, 255, 0.12);
+}
+.glow-accent {
+  box-shadow: 0 0 30px rgba(124, 58, 237, 0.12);
+}
+.glow-success {
+  box-shadow: 0 0 30px rgba(16, 185, 129, 0.12);
+}
+.text-glow {
+  text-shadow: 0 0 15px rgba(91, 140, 255, 0.3);
+}
+
+/* Laboratory Grid Background */
+.lab-grid {
+  background-image: 
+    linear-gradient(to right, rgba(91, 140, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(91, 140, 255, 0.04) 1px, transparent 1px);
+  background-size: 50px 50px;
+  background-position: center;
+}
+
+.lab-dot-grid {
+  background-image: radial-gradient(rgba(91, 140, 255, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Typing animation cursor indicator */
+.typing-cursor::after {
+  content: '|';
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  from, to { color: transparent }
+  50% { color: #5B8CFF }
+}
+
